@@ -17,8 +17,7 @@ export default defineConfig(() => {
             return html;
           }
           const origin = appUrl.replace(/\/+$/, '');
-          const imagePath =
-            '/src/assets/images/hero_creator_headphones_1797159882279.jpg';
+          const imagePath = '/og-preview.jpg';
           return html
             .replaceAll(imagePath, `${origin}${imagePath}`)
             .replace(

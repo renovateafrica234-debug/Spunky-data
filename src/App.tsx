@@ -67,6 +67,62 @@ const BRAND_OFFERINGS: PartnerOffering[] = [
   },
 ];
 
+const PAY_TWICE_STEPS = [
+  {
+    step: '1. Capture Fee',
+    description: 'Paid when clip is approved and sold.',
+  },
+  {
+    step: '2. License Share',
+    description: 'Paid again when dataset is licensed.',
+  },
+];
+
+const NIGERIA_RATES = [
+  {category: 'Voice', rate: '₦20k–50k per hour'},
+  {category: 'Dance', rate: '₦15k–30k per clip'},
+  {category: 'Fight', rate: '₦30k–60k per clip'},
+  {category: 'Editing', rate: '₦25k–50k per video'},
+  {category: 'Photo', rate: '₦20k–40k per set'},
+  {category: 'License Share', rate: '30%–50%'},
+];
+
+const WHAT_BRANDS_GET = [
+  {
+    title: '1. Dataset License',
+    description:
+      'Buy ready Voice 100 hrs Pidgin, Yoruba, Hausa, Igbo; Motion 500 dance + fight clips; Taste 1,000 ranked videos — consented and labelled.',
+  },
+  {
+    title: '2. Custom Capture',
+    description: 'We shoot what your model needs in Abuja in 7–14 days.',
+  },
+  {
+    title: '3. Evaluation Retainer',
+    description:
+      'Monthly African evaluation for accent, slang, dance, and behaviour.',
+  },
+];
+
+const VIDEO_AI_CAPABILITIES = [
+  {
+    label: 'Amapiano dance',
+    detail: 'Multi-angle footwork, tempo shifts, and full-body motion capture.',
+  },
+  {
+    label: 'Nigerian fight choreo',
+    detail: 'Staged stunt timing, physical contact, and dynamic framing.',
+  },
+  {
+    label: 'Pidgin lip-sync',
+    detail: 'Natural cadence, jaw motion, and tone-matched speech audio.',
+  },
+  {
+    label: 'Dark skin in low light',
+    detail: 'Calibrated studio exposure and true skin-tone retention.',
+  },
+];
+
 export default function App() {
   const [isGoogleFormOpen, setIsGoogleFormOpen] = useState(false);
 
@@ -233,6 +289,158 @@ export default function App() {
                 </div>
               </article>
             ))}
+          </div>
+        </section>
+
+        {/* HOW YOU GET PAID - White, separate block */}
+        <section
+          id="how-you-get-paid"
+          className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20 lg:px-8"
+        >
+          <div className="max-w-2xl">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-neutral-950 sm:text-4xl">
+              How You Get Paid
+            </h2>
+            <p className="mt-2 text-base text-neutral-600 sm:text-lg">
+              Pay Twice — upfront capture fee plus recurring licensing revenue.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {PAY_TWICE_STEPS.map((item) => (
+              <article
+                key={item.step}
+                className="rounded-[28px] border border-neutral-200 bg-white p-7 transition-colors duration-150 hover:border-neutral-300 sm:p-8"
+              >
+                <h3 className="font-display text-xl font-bold tracking-tight text-neutral-950">
+                  {item.step}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600 sm:text-base">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-6 rounded-[28px] border border-neutral-200 bg-white p-7 sm:p-8">
+            <h3 className="font-display text-lg font-bold tracking-tight text-neutral-950">
+              Nigeria Industry Rates
+            </h3>
+
+            <dl className="mt-5 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              {NIGERIA_RATES.map((item) => (
+                <div
+                  key={item.category}
+                  className="flex items-baseline justify-between gap-4 border-b border-neutral-200 pb-3"
+                >
+                  <dt className="text-sm font-medium text-neutral-600">
+                    {item.category}
+                  </dt>
+                  <dd className="font-display text-sm font-bold text-neutral-950 tabular-nums sm:text-base">
+                    {item.rate}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <p className="mt-6 text-sm font-medium text-neutral-600">
+              Rates confirmed before you record. Founding cohort paid on client
+              booking.
+            </p>
+          </div>
+        </section>
+
+        {/* WHAT BRANDS GET - White, separate block */}
+        <section
+          id="what-brands-get"
+          className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20 lg:px-8"
+        >
+          <div className="max-w-3xl">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-neutral-950 sm:text-4xl">
+              What Brands Get
+            </h2>
+            <p className="mt-2 text-base text-neutral-600 sm:text-lg">
+              Scraped data gets Africa wrong. Spunky Data gets Africa right
+              &mdash; and pays the people it came from.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {WHAT_BRANDS_GET.map((offer) => (
+              <article
+                key={offer.title}
+                className="flex flex-col justify-between rounded-[28px] border border-neutral-200 bg-white p-7 transition-colors duration-150 hover:border-neutral-300 sm:p-8"
+              >
+                <div>
+                  <h3 className="font-display text-xl font-bold tracking-tight text-neutral-950">
+                    {offer.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+                    {offer.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* BUILT FOR VIDEO AI LABS - White + Black pilot card */}
+        <section
+          id="video-ai-labs"
+          className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20 lg:px-8"
+        >
+          <div className="max-w-3xl">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-neutral-950 sm:text-4xl text-balance">
+              Built for Video AI Labs like Higgsfield
+            </h2>
+            <p className="mt-2 text-base text-neutral-600 sm:text-lg">
+              Your model fails on African motion &mdash; Amapiano dance, Nigerian
+              fight choreo, Pidgin lip-sync, dark skin in low light. Spunky
+              fixes it with consented, verified data.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="rounded-[28px] border border-neutral-200 bg-white p-7 sm:p-8 lg:col-span-7">
+              <dl className="divide-y divide-neutral-200">
+                {VIDEO_AI_CAPABILITIES.map((item) => (
+                  <div
+                    key={item.label}
+                    className="py-4 first:pt-0 last:pb-0"
+                  >
+                    <dt className="font-display text-base font-bold tracking-tight text-neutral-950 sm:text-lg">
+                      {item.label}
+                    </dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-neutral-600 sm:text-base">
+                      {item.detail}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-[28px] bg-neutral-950 p-7 text-white sm:p-8 lg:col-span-5">
+              <div>
+                <h3 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+                  14-Day Pilot
+                </h3>
+                <p className="mt-3 text-base leading-relaxed tracking-[0.01em] text-neutral-200 sm:text-lg tabular-nums">
+                  50 motion clips + 10 hrs voice + evaluation report.
+                </p>
+              </div>
+
+              <div className="mt-8">
+                <a
+                  href={ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-neutral-950 whitespace-nowrap transition-colors duration-150 hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span>Book 14-Day Pilot - DM DATA</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
