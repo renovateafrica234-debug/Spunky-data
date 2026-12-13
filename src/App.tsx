@@ -419,17 +419,28 @@ export default function App() {
               </dl>
             </div>
 
-            <div className="flex flex-col justify-between rounded-[28px] bg-neutral-950 p-7 text-white sm:p-8 lg:col-span-5">
-              <div>
+            <div className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[28px] bg-neutral-950 p-7 text-white sm:min-h-[420px] sm:p-8 lg:col-span-5">
+              <img
+                src="/assets/aistudio/938364849_1519612456703677_7028605265866453492_n_c8d80103.webp"
+                alt="Black creators performing Amapiano dance and fight choreography on a street at golden hour"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/45"
+              />
+
+              <div className="relative z-10">
                 <h3 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
                   14-Day Pilot
                 </h3>
-                <p className="mt-3 text-base leading-relaxed tracking-[0.01em] text-neutral-200 sm:text-lg tabular-nums">
+                <p className="mt-3 text-base leading-relaxed tracking-[0.01em] text-neutral-100 sm:text-lg tabular-nums">
                   50 motion clips + 10 hrs voice + evaluation report.
                 </p>
               </div>
 
-              <div className="mt-8">
+              <div className="relative z-10 mt-8">
                 <a
                   href={ctaHref}
                   target="_blank"
