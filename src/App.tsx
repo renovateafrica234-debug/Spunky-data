@@ -2,6 +2,7 @@ import {useEffect, useState, type MouseEvent} from 'react';
 import {ArrowUpRight} from 'lucide-react';
 import {FORM_LINK, SOCIAL_LINKS, isPlaceholderFormLink} from './config';
 import {FormLinkModal} from './components/FormLinkModal';
+import {GoogleFormModal} from './components/GoogleFormModal';
 import {SpunkyLogo} from './components/SpunkyLogo';
 import {StudioImage} from './components/StudioImage';
 
@@ -67,6 +68,7 @@ const BRAND_OFFERINGS: PartnerOffering[] = [
 export default function App() {
   const [customLink, setCustomLink] = useState<string>('');
   const [modalLabel, setModalLabel] = useState<string | null>(null);
+  const [isGoogleFormOpen, setIsGoogleFormOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -294,16 +296,14 @@ export default function App() {
               </ul>
 
               <div className="mt-9">
-                <a
-                  href={activeFormUrl}
-                  target={hasLiveLink ? '_blank' : undefined}
-                  rel={hasLiveLink ? 'noopener noreferrer' : undefined}
-                  onClick={handleCtaClick('Fill the DATA Form')}
+                <button
+                  type="button"
+                  onClick={() => setIsGoogleFormOpen(true)}
                   className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-neutral-950 px-7 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
                 >
                   <span>Fill the DATA Form</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -405,6 +405,20 @@ export default function App() {
         savedLink={customLink}
         onSaveLink={handleSaveCustomLink}
         onClose={() => setModalLabel(null)}
+      />
+
+      <GoogleFormModal
+        isOpen={isGoogleFormOpen}
+        formUrl={hasLiveLink ? activeFormUrl : ''}
+        onSaveLink={(url) => {
+          setCustomLink(url);
+          try {
+            window.localStorage.setItem(STORAGE_KEY, url);
+          } catch {
+            // Ignore storage write errors
+          }
+        }}
+        onClose={() => setIsGoogleFormOpen(false)}
       />
     </div>
   );

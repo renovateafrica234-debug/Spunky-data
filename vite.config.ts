@@ -9,6 +9,24 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'resolve-og-image-url',
+        transformIndexHtml(html: string): string {
+          const appUrl = process.env.APP_URL?.trim();
+          if (!appUrl || appUrl === 'MY_APP_URL' || !/^https?:\/\//i.test(appUrl)) {
+            return html;
+          }
+          const origin = appUrl.replace(/\/+$/, '');
+          const imagePath =
+            '/src/assets/images/hero_creator_headphones_1797159882279.jpg';
+          return html
+            .replaceAll(imagePath, `${origin}${imagePath}`)
+            .replace(
+              '<meta property="og:type" content="website" />',
+              `<meta property="og:type" content="website" />\n    <meta property="og:url" content="${origin}/" />`,
+            );
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
