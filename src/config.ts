@@ -1,7 +1,7 @@
 /**
  * PASTE YOUR FORM LINK HERE:
- * Replace the placeholder string below with your live Google Form, Tally, or Typeform URL.
- * Every CTA button on the site automatically links to this URL, and "Fill the DATA Form" embeds it in a modal.
+ * Replace the placeholder string below with your live Google Form URL
+ * (e.g. https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true).
  */
 export const FORM_LINK = 'PASTE YOUR FORM LINK HERE';
 
@@ -32,10 +32,18 @@ export function toGoogleFormEmbedUrl(url: string): string {
       parsed.hostname === 'docs.google.com' &&
       parsed.pathname.includes('/forms/')
     ) {
-      parsed.searchParams.set('embedded', 'true');
+      let path = parsed.pathname.replace(/\/+$/, '');
+      if (/\/(edit|formResponse|prefill)$/i.test(path)) {
+        path = path.replace(/\/(edit|formResponse|prefill)$/i, '/viewform');
+      } else if (!/\/viewform$/i.test(path)) {
+        path = `${path}/viewform`;
+      }
+      parsed.pathname = path;
+      parsed.search = '?embedded=true';
+      parsed.hash = '';
       return parsed.toString();
     }
-    return trimmed;
+    return '';
   } catch {
     return '';
   }

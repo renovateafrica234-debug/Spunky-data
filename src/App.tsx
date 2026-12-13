@@ -1,12 +1,14 @@
-import {useEffect, useState, type MouseEvent} from 'react';
+import {useState} from 'react';
 import {ArrowUpRight} from 'lucide-react';
-import {FORM_LINK, SOCIAL_LINKS, isPlaceholderFormLink} from './config';
-import {FormLinkModal} from './components/FormLinkModal';
+import {
+  FORM_LINK,
+  SOCIAL_LINKS,
+  isPlaceholderFormLink,
+  toGoogleFormEmbedUrl,
+} from './config';
 import {GoogleFormModal} from './components/GoogleFormModal';
 import {SpunkyLogo} from './components/SpunkyLogo';
 import {StudioImage} from './components/StudioImage';
-
-const STORAGE_KEY = 'spunky_data_form_link';
 
 interface DatasetItem {
   id: string;
@@ -66,48 +68,11 @@ const BRAND_OFFERINGS: PartnerOffering[] = [
 ];
 
 export default function App() {
-  const [customLink, setCustomLink] = useState<string>('');
-  const [modalLabel, setModalLabel] = useState<string | null>(null);
   const [isGoogleFormOpen, setIsGoogleFormOpen] = useState(false);
 
-  useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored && !isPlaceholderFormLink(stored)) {
-        setCustomLink(stored);
-      }
-    } catch {
-      // Ignore storage access restrictions
-    }
-  }, []);
-
-  const activeFormUrl = !isPlaceholderFormLink(FORM_LINK)
-    ? FORM_LINK
-    : customLink || '#PASTE_YOUR_FORM_LINK_HERE';
-
-  const hasLiveLink = !isPlaceholderFormLink(activeFormUrl);
-
-  const handleCtaClick = (label: string) => (e: MouseEvent<HTMLAnchorElement>) => {
-    if (!hasLiveLink) {
-      e.preventDefault();
-      setModalLabel(label);
-    }
-  };
-
-  const handleSaveCustomLink = (url: string) => {
-    setCustomLink(url);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, url);
-    } catch {
-      // Ignore storage write errors
-    }
-    setModalLabel(null);
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.target = '_blank';
-    anchor.rel = 'noopener noreferrer';
-    anchor.click();
-  };
+  const hasLiveLink = !isPlaceholderFormLink(FORM_LINK);
+  const ctaHref = hasLiveLink ? FORM_LINK : SOCIAL_LINKS.instagram;
+  const googleEmbedHref = hasLiveLink ? toGoogleFormEmbedUrl(FORM_LINK) : '';
 
   return (
     <div className="min-h-screen bg-white text-neutral-950">
@@ -153,10 +118,9 @@ export default function App() {
           </nav>
 
           <a
-            href={activeFormUrl}
-            target={hasLiveLink ? '_blank' : undefined}
-            rel={hasLiveLink ? 'noopener noreferrer' : undefined}
-            onClick={handleCtaClick('DM DATA')}
+            href={ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-full bg-neutral-950 px-4 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
           >
             DM DATA
@@ -181,10 +145,9 @@ export default function App() {
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
-                  href={activeFormUrl}
-                  target={hasLiveLink ? '_blank' : undefined}
-                  rel={hasLiveLink ? 'noopener noreferrer' : undefined}
-                  onClick={handleCtaClick('Join as Creator - DM DATA')}
+                  href={ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-neutral-950 px-6 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
                 >
                   <span>Join as Creator - DM DATA</span>
@@ -192,10 +155,7 @@ export default function App() {
                 </a>
 
                 <a
-                  href={activeFormUrl}
-                  target={hasLiveLink ? '_blank' : undefined}
-                  rel={hasLiveLink ? 'noopener noreferrer' : undefined}
-                  onClick={handleCtaClick('Work With Us - For Brands')}
+                  href="#work-with-us"
                   className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-semibold text-neutral-950 whitespace-nowrap transition-colors duration-150 hover:border-neutral-950 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
                 >
                   Work With Us - For Brands
@@ -343,10 +303,9 @@ export default function App() {
 
           <div className="mt-10">
             <a
-              href={activeFormUrl}
-              target={hasLiveLink ? '_blank' : undefined}
-              rel={hasLiveLink ? 'noopener noreferrer' : undefined}
-              onClick={handleCtaClick('Book a Call - DM DATA')}
+              href={ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-neutral-950 px-7 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
             >
               <span>Book a Call - DM DATA</span>
@@ -386,10 +345,9 @@ export default function App() {
                 {SOCIAL_LINKS.websiteLabel}
               </a>
               <a
-                href={activeFormUrl}
-                target={hasLiveLink ? '_blank' : undefined}
-                rel={hasLiveLink ? 'noopener noreferrer' : undefined}
-                onClick={handleCtaClick('DM DATA to join.')}
+                href={ctaHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-950 whitespace-nowrap transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 DM DATA to join.
@@ -399,25 +357,9 @@ export default function App() {
         </div>
       </footer>
 
-      <FormLinkModal
-        isOpen={modalLabel !== null}
-        actionLabel={modalLabel ?? 'DM DATA'}
-        savedLink={customLink}
-        onSaveLink={handleSaveCustomLink}
-        onClose={() => setModalLabel(null)}
-      />
-
       <GoogleFormModal
         isOpen={isGoogleFormOpen}
-        formUrl={hasLiveLink ? activeFormUrl : ''}
-        onSaveLink={(url) => {
-          setCustomLink(url);
-          try {
-            window.localStorage.setItem(STORAGE_KEY, url);
-          } catch {
-            // Ignore storage write errors
-          }
-        }}
+        formUrl={googleEmbedHref}
         onClose={() => setIsGoogleFormOpen(false)}
       />
     </div>
