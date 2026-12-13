@@ -3,7 +3,7 @@
  * Replace the placeholder string below with your live Google Form URL
  * (e.g. https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true).
  */
-export const FORM_LINK = 'PASTE YOUR FORM LINK HERE';
+export const FORM_LINK = 'https://docs.google.[STRIPPED 79 bytes]?embedded=true';
 
 export const SOCIAL_LINKS = {
   instagram: 'https://instagram.com/spunkynetwork',
